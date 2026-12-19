@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-import os
+from collections.abc import Callable
 from functools import lru_cache
+import os
 
 from motionstyle_core.model import Style
 from motionstyle_core.motion import pose
@@ -76,6 +77,8 @@ def _font(kind: str, size: int):
         if os.path.exists(path):
             return ImageFont.truetype(path, px)
     loader = getattr(ImageFont, "load_default", None)
+    if not callable(loader):
+        raise RuntimeError("Pillow ImageFont.load_default is unavailable")
     try:
         return loader(px)
     except TypeError:
@@ -227,11 +230,13 @@ class Stage:
         return base.convert("RGB")
 
 
-DRAWERS: dict[str, object] = {}
+DRAWERS: dict[str, Callable[[Stage, Style, float, float], None]] = {}
 
 
-def _drawer(style_id: str):
-    def wrap(fn):
+def _drawer(
+    style_id: str,
+) -> Callable[[Callable[[Stage, Style, float, float], None]], Callable[[Stage, Style, float, float], None]]:
+    def wrap(fn: Callable[[Stage, Style, float, float], None]) -> Callable[[Stage, Style, float, float], None]:
         DRAWERS[style_id] = fn
         return fn
 

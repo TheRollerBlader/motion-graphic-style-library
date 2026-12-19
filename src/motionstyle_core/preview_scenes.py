@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 
 from motionstyle_core.model import Style
-from motionstyle_core.preview import H, W, SCALE, Stage, _drawer, _lag, _mix
+from motionstyle_core.preview import H, W, Stage, _drawer, _lag, _mix
 
 
 def _shade(hex_color: str, factor: float) -> str:

@@ -6,6 +6,7 @@ an agent needs to stage an explainer without inventing a second look.
 
 from __future__ import annotations
 
+import builtins
 import re
 from dataclasses import dataclass
 
@@ -71,7 +72,7 @@ class Clip:
 
         apply_ease(self.ease, 0.5)
 
-    @property
+    @builtins.property
     def unit(self) -> str:
         return PROPERTIES[self.property]
 

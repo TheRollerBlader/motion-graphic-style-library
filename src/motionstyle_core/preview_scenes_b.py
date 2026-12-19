@@ -28,7 +28,7 @@ def _papercut(stage: Stage, style: Style, tri: float, phase: float) -> None:
         (palette.spot("sheet_pink"), 1, 0.16, 168, 78, 370, 180),
         (palette.surface, -1, 0.34, 200, 48, 340, 190),
     )
-    placed = (200, 48, 340)
+    placed: tuple[float, float, float] = (200.0, 48.0, 340.0)
     for color, direction, delay, x, y, w, h in sheets:
         amount = _lag(tri, delay)
         dx = _mix(style, "sheet_x", amount) * direction
